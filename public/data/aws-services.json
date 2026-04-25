@@ -1,0 +1,1395 @@
+[
+  {
+    "category": "Compute",
+    "serviceName": "Amazon EC2",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+EC2",
+    "imageCaption": "EC2 Instances with various purchasing options and placement groups.",
+    "purpose": [
+      "ให้บริการ Virtual Machine บนคลาวด์",
+      "ต้องเข้าใจ: Instance Type (CPU/RAM ที่เหมาะกับงาน), AMI (Image ระบบปฏิบัติการ), User Data (Script รันตอนบูท), Placement Group (Cluster, Spread, Partition) และ Purchasing Option (On-Demand, Spot, Reserved)"
+    ],
+    "useCases": [
+      "Web Hosting: โฮสต์แอปพลิเคชันแบบดั้งเดิม",
+      "Batch Processing: รันงานประมวลผลขนาดใหญ่โดยใช้ Spot Instances"
+    ],
+    "pros": [
+      "ความยืดหยุ่นระดับ OS เต็มรูปแบบ",
+      "มีตัวเลือก Purchasing Options ช่วยลดต้นทุน"
+    ],
+    "cons": [
+      "ผู้ใช้ต้องรับผิดชอบการอัปเดต OS และ Patch (Shared Responsibility)",
+      "ต้องระวังเรื่องราคาหากเปิดทิ้งไว้โดยไม่ใช้งาน"
+    ],
+    "compare": [
+      "EC2 vs Lambda: EC2 รันต่อเนื่องควบคุมได้ลึกกว่า, Lambda เป็น Serverless รันตามเหตุการณ์"
+    ],
+    "costPerformance": [
+      "ใช้ Spot Instances ลดราคาสูงสุด 90% สำหรับงานที่หยุดกลางคันได้",
+      "ใช้งาน Compute Savings Plans หากมีปริมาณที่ต้องการใช้คงที่"
+    ]
+  },
+  {
+    "category": "Compute",
+    "serviceName": "EC2 Auto Scaling",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=EC2+Auto+Scaling",
+    "imageCaption": "Auto Scaling Group scaling across multiple Availability Zones.",
+    "purpose": [
+      "เพิ่มหรือลดจำนวน EC2 Instance อัตโนมัติ (Scale out/in) ตามความต้องการ",
+      "ต้องเข้าใจ: Scale out/in, Target Tracking Policy, Health Check, และการทำ Multi-AZ"
+    ],
+    "useCases": [
+      "Dynamic Workloads: ระบบที่ Traffic ไม่คงที่ เช่น E-commerce ช่วงโปรโมชั่น",
+      "High Availability: รักษาระดับจำนวนเครื่องขั้นต่ำ (Minimum capacity) ข้ามหลาย AZ"
+    ],
+    "pros": [
+      "ประหยัดต้นทุนเพราะเปิดเครื่องเฉพาะตอนที่จำเป็น",
+      "ทำงานร่วมกับ Elastic Load Balancing และ Health Check อัตโนมัติ"
+    ],
+    "cons": [
+      "ต้องใช้เวลาบูทเครื่องใหม่ (Warm-up time) อาจทำให้รับ Traffic กระชากเฉียบพลันไม่ทัน",
+      "ต้องเตรียม AMI หรือ User Data ให้พร้อมเพื่อบูทแล้วทำงานได้เลย"
+    ],
+    "compare": [
+      "Auto Scaling vs ELB: ELB กระจายโหลดให้เครื่องที่มีอยู่, ASG ทำหน้าที่เพิ่ม/ลดจำนวนเครื่อง"
+    ],
+    "costPerformance": [
+      "ใช้ Target Tracking กำหนด CPU ให้อยู่ที่ 70% เพื่อรักษาความสมดุลระหว่าง Cost และ Performance"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "Elastic Load Balancing (ELB)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=ELB",
+    "imageCaption": "ALB for HTTP, NLB for TCP/UDP, and Gateway LB for security appliances.",
+    "purpose": [
+      "กระจายทราฟฟิกขาเข้าให้เป้าหมายหลายตัวเพื่อความเสถียร",
+      "ต้องเข้าใจ: ALB (Application - Layer 7 HTTP/HTTPS), NLB (Network - Layer 4 TCP/UDP เร็วมาก), Gateway LB (สำหรับ 3rd party Firewall)"
+    ],
+    "useCases": [
+      "Web Apps: ใช้ ALB แยก Path (/api, /images) ไปหา Target Group ต่างกัน",
+      "High Performance: ใช้ NLB สำหรับเกมสตรีมมิ่งที่ต้องการ Latency ต่ำและ IP คงที่"
+    ],
+    "pros": [
+      "รองรับการทำ SSL/TLS Termination",
+      "จัดการ High Availability ระดับภูมิภาคให้โดยอัตโนมัติ"
+    ],
+    "cons": [
+      "มีค่าใช้จ่ายต่อชั่วโมงและ LCU (Load Balancer Capacity Units) แม้จะไม่มีคนเข้า",
+      "หากเลือกประเภทผิด (เช่น เอา ALB มารับ UDP) จะไม่ทำงาน"
+    ],
+    "compare": [
+      "ALB vs NLB: ALB ฉลาดระดับ Path และ Header, NLB โง่กว่าแต่เร็วกว่าและรองรับ Static IP"
+    ],
+    "costPerformance": [
+      "รวมหลาย Microservices มาแชร์ ALB เดียวกันโดยใช้ Listener Rules เพื่อประหยัดเงิน"
+    ]
+  },
+  {
+    "category": "Compute",
+    "serviceName": "AWS Lambda",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Lambda",
+    "imageCaption": "Serverless event-driven architecture.",
+    "purpose": [
+      "บริการ Serverless Compute รันโค้ดโดยไม่ต้องมีเซิร์ฟเวอร์",
+      "ต้องเข้าใจ: Serverless, Event-driven, Timeout (สูงสุด 15 นาที), Concurrency"
+    ],
+    "useCases": [
+      "Microservices Backend: ใช้คู่กับ API Gateway สำหรับ REST APIs",
+      "Event Processing: รันอัตโนมัติเมื่อมีไฟล์อัปโหลดลง S3"
+    ],
+    "pros": [
+      "จ่ายเงินเฉพาะเสี้ยววินาทีที่รัน (Millisecond billing)",
+      "Scale ขึ้นลงอัตโนมัติถึงหลักหมื่นคอนเคอเรนต์"
+    ],
+    "cons": [
+      "มี Cold Start (ดีเลย์ตอนฟังก์ชันเพิ่งถูกเรียก)",
+      "Timeout สูงสุดเพียง 15 นาที ไม่เหมาะกับงาน Batch ยาวๆ"
+    ],
+    "compare": [
+      "Lambda vs Fargate: Lambda รันแค่ 15 นาที, Fargate รัน Container ต่อเนื่องได้ไม่จำกัดเวลา"
+    ],
+    "costPerformance": [
+      "ปรับจูนขนาด Memory ให้เหมาะสม (การเพิ่ม Memory จะเพิ่ม CPU และอาจทำให้รันเร็วขึ้นจนถูกกว่าเดิม)"
+    ]
+  },
+  {
+    "category": "Compute",
+    "serviceName": "AWS Elastic Beanstalk",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Elastic+Beanstalk",
+    "imageCaption": "Managed platform deploying code to auto-scaled EC2 instances.",
+    "purpose": [
+      "บริการ Platform as a Service (PaaS) สำหรับ Deploy Web App ได้อย่างง่ายดาย",
+      "ต้องเข้าใจ: Deploy App ง่าย, Managed Platform (ดูแล OS/Runtime/Scaling ให้)"
+    ],
+    "useCases": [
+      "Rapid Prototyping: นักพัฒนาที่อยากอัปโหลดแค่โค้ด (Java, Node.js, PHP) แล้วให้ระบบทำงานเลย"
+    ],
+    "pros": [
+      "ใช้งานง่าย โฟกัสแค่การเขียนโค้ด",
+      "ฟรีค่าบริการตัว Beanstalk จ่ายแค่ค่าทรัพยากรเบื้องหลัง (EC2, ELB)"
+    ],
+    "cons": [
+      "ปรับแต่งสถาปัตยกรรมลึกๆ ทำได้ยาก",
+      "บางครั้งการอัปเดตเวอร์ชันผ่านระบบของ Beanstalk อาจเกิด Downtime หากเลือก Policy ไม่ถูกต้อง"
+    ],
+    "compare": [
+      "Beanstalk vs CloudFormation: Beanstalk เหมาะสำหรับแอปเดียวแบบด่วน, CloudFormation สร้าง Infrastructure ครบวงจร"
+    ],
+    "costPerformance": [
+      "สามารถเลือกใช้งานแบบ Single Instance ได้ถ้าระบบเป็นแค่ Dev/Test เพื่อประหยัดค่า Load Balancer"
+    ]
+  },
+  {
+    "category": "Compute",
+    "serviceName": "AWS Batch",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Batch",
+    "imageCaption": "Queue-based compute architecture running batch jobs.",
+    "purpose": [
+      "ระบบสำหรับจัดการและประมวลผลงานแบบแบตช์ (Batch Jobs) มหาศาล",
+      "ต้องเข้าใจ: Batch jobs, Queue-based compute, ทำงานอัตโนมัติตามลำดับงาน"
+    ],
+    "useCases": [
+      "Financial Modeling: คำนวณความเสี่ยงของตลาดข้ามคืน",
+      "Video Transcoding: สร้างคิวเพื่อประมวลผลวิดีโอหลายพันไฟล์"
+    ],
+    "pros": [
+      "จัดการ Provision ทรัพยากรตามคิวงานแบบไดนามิก ไม่ต้องเปิดเครื่องรอ",
+      "รองรับการใช้งาน EC2 Spot Instances และ Fargate"
+    ],
+    "cons": [
+      "ต้องเขียนงานให้อยู่ในรูป Docker Container",
+      "ไม่เหมาะกับงานแบบ Real-time ที่ผู้ใช้รอคำตอบทันที"
+    ],
+    "compare": [
+      "Batch vs Step Functions: Batch เน้นการรันคิวคำนวณหนักๆ, Step Functions เน้นร้อยเรียงกระบวนการทำงานให้เป็น Flow"
+    ],
+    "costPerformance": [
+      "ตั้งค่า Compute Environment ให้ใช้ Spot Instances ลดรายจ่ายในการคำนวณ"
+    ]
+  },
+  {
+    "category": "Compute",
+    "serviceName": "AWS Outposts",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Outposts",
+    "imageCaption": "AWS Outposts racks extending AWS infrastructure to on-premises data centers.",
+    "purpose": [
+      "นำเซิร์ฟเวอร์และบริการของ AWS ไปตั้งที่ศูนย์ข้อมูลของคุณเอง (On-premises)",
+      "ต้องเข้าใจ: AWS Infrastructure on-premises, จัดการด้วย API เดียวกับ AWS Cloud"
+    ],
+    "useCases": [
+      "Ultra-low Latency: ควบคุมหุ่นยนต์ในโรงงานที่ทนดีเลย์การส่งข้อมูลไป Cloud ไม่ได้",
+      "Data Residency: กฎหมายบังคับให้ข้อมูลทางการแพทย์/การเงินต้องอยู่ในพื้นที่บริษัท"
+    ],
+    "pros": [
+      "ทำงานเป็นเนื้อเดียวกันกับ AWS (ใช้ VPC เดียวกัน เครื่องมือเดียวกัน)",
+      "AWS เป็นคนดูแล Hardware (Managed Service)"
+    ],
+    "cons": [
+      "มีราคาสูงมาก (สัญญาระยะยาวเป็นตู้ Rack)",
+      "ต้องมีความพร้อมด้านห้อง Server ที่ระบายความร้อนและไฟฟ้าระดับ Enterprise"
+    ],
+    "compare": [
+      "Outposts vs Snowball: Outposts สำหรับเซิร์ฟเวอร์เชื่อมต่อถาวร, Snowball เน้นย้าย Data หรือ Compute ข้อมูลชั่วคราวที่ไม่มีอินเทอร์เน็ต"
+    ],
+    "costPerformance": [
+      "ไม่เหมาะกับธุรกิจขนาดเล็ก เหมาะกับ Enterprise ที่มี Budget มหาศาลเท่านั้น"
+    ]
+  },
+  {
+    "category": "Container",
+    "serviceName": "Amazon ECS",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+ECS",
+    "imageCaption": "AWS container orchestration service.",
+    "purpose": [
+      "บริการจัดการ Container (Orchestration) แบบ Native ของ AWS",
+      "ต้องเข้าใจ: AWS Container Orchestration, ใช้ Task Definition และ Services"
+    ],
+    "useCases": [
+      "Microservices: รันระบบ Microservices ที่ทำงานร่วมกับ AWS Load Balancers"
+    ],
+    "pros": [
+      "ใช้งานง่ายและผสานงานลึกกับ AWS IAM, ALB, CloudWatch",
+      "ไม่ต้องยุ่งกับ Control Plane"
+    ],
+    "cons": [
+      "Vendor Lock-in ไม่เหมือน Kubernetes"
+    ],
+    "compare": [
+      "ECS vs EKS: ECS เรียบง่ายเป็นของ AWS, EKS คือ Kubernetes ที่มีความซับซ้อนกว่า"
+    ],
+    "costPerformance": [
+      "ใช้ ECS Capacity Providers ควบคู่กับ Spot Instances"
+    ]
+  },
+  {
+    "category": "Container",
+    "serviceName": "Amazon EKS",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+EKS",
+    "imageCaption": "Kubernetes control plane running on AWS.",
+    "purpose": [
+      "บริการจัดการ Kubernetes (Managed K8s) บน AWS",
+      "ต้องเข้าใจ: Kubernetes on AWS, เหมาะสำหรับคนที่ใช้ระบบนิเวศ K8s"
+    ],
+    "useCases": [
+      "Hybrid Cloud K8s: ใช้จัดการ Container ร่วมกันทั้งบน Cloud และ On-prem"
+    ],
+    "pros": [
+      "ไม่มี Vendor Lock-in (ใช้มาตรฐาน Open source)",
+      "รองรับ Helm Charts และเครื่องมือ K8s ทั่วโลก"
+    ],
+    "cons": [
+      "ค่าใช้จ่าย Control Plane คงที่ ($0.10/hr)",
+      "Learning Curve สูงมาก"
+    ],
+    "compare": [
+      "EKS vs ECS: EKS ยืดหยุ่นแต่ยาก, ECS ง่ายแต่เป็นเฉพาะ AWS"
+    ],
+    "costPerformance": [
+      "ใช้ Managed Node Groups คู่กับ ARM (Graviton) Instances เพื่อประหยัดเงิน"
+    ]
+  },
+  {
+    "category": "Container",
+    "serviceName": "AWS Fargate",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Fargate",
+    "imageCaption": "Serverless compute engine for containers.",
+    "purpose": [
+      "บริการรัน Container แบบ Serverless",
+      "ต้องเข้าใจ: Serverless container compute, ใช้คู่กับ ECS และ EKS"
+    ],
+    "useCases": [
+      "Zero-maintenance containers: ทีมที่ไม่ต้องการดูแล EC2 OS"
+    ],
+    "pros": [
+      "ไม่ต้องกังวลเรื่อง Capacity Management หรือ Patching OS",
+      "แยก Isolation แต่ละ Task ปลอดภัยสูง"
+    ],
+    "cons": [
+      "ไม่รองรับบาง Workloads ที่ต้องแก้ Host Network ลึกๆ",
+      "อาจแพงกว่า EC2 หากเปิดต่อเนื่องตลอด 24/7"
+    ],
+    "compare": [
+      "Fargate vs EC2: Fargate คือ Serverless (ไม่ต้องดูเซิร์ฟเวอร์), EC2 ให้สิทธิ์คุมเซิร์ฟเวอร์เต็ม"
+    ],
+    "costPerformance": [
+      "ใช้งาน Fargate Spot สำหรับงานประเภท Queue processing เพื่อลด 70% cost"
+    ]
+  },
+  {
+    "category": "Container",
+    "serviceName": "Amazon ECR",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+ECR",
+    "imageCaption": "Fully managed container image registry.",
+    "purpose": [
+      "ระบบเก็บ Image ของ Container (เหมือน Docker Hub ของ AWS)",
+      "ต้องเข้าใจ: Container image registry, รองรับ Image Scanning"
+    ],
+    "useCases": [
+      "Secure CI/CD: แหล่งเก็บ Image ที่ทีมส่งโค้ดขึ้นมาและสแกนหาช่องโหว่ก่อน Deploy"
+    ],
+    "pros": [
+      "ทำงานร่วมกับ IAM อย่างปลอดภัย",
+      "มีฟีเจอร์แสกนช่องโหว่ (Vulnerability Scanning) แบบพื้นฐานให้"
+    ],
+    "cons": [
+      "มีค่าใช้จ่ายค่า Storage (ซึ่ง Docker Hub บางแพลนให้ใช้ฟรี)"
+    ],
+    "compare": [
+      "ECR vs Docker Hub: ECR ปลอดภัยและผูกกับ AWS IAM ทำให้แชร์ Image ให้ ECS/EKS รวดเร็วไม่มีคอขวดแบนด์วิธข้ามเน็ตเวิร์ก"
+    ],
+    "costPerformance": [
+      "ตั้งค่า Lifecycle Policies เพื่อลบ Image เก่า (Untagged) ทิ้งอัตโนมัติ"
+    ]
+  },
+  {
+    "category": "Container",
+    "serviceName": "ECS Anywhere & EKS Anywhere",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=ECS+EKS+Anywhere",
+    "imageCaption": "Run containers outside of AWS infrastructure.",
+    "purpose": [
+      "รัน ECS และ EKS บนเซิร์ฟเวอร์ของลูกค้า (On-premises) หรือคลาวด์อื่น",
+      "ต้องเข้าใจ: Run ECS/EKS outside AWS, EKS Distro (K8s distribution ของ AWS)"
+    ],
+    "useCases": [
+      "Data center migration: บริษัทที่กำลังปรับตัวเป็นคลาวด์ แต่ต้องรันระบบในออฟฟิศตัวเองไปก่อน"
+    ],
+    "pros": [
+      "ใช้หน้าจอ Console และ API เดียวกับบน Cloud ในการจัดการ"
+    ],
+    "cons": [
+      "ลูกค้าต้องเตรียม Hardware และ Internet connection ที่เสถียรเอง"
+    ],
+    "compare": [
+      "ECS Anywhere vs Outposts: Outposts AWS เอาตู้มาวางให้ดูแลฮาร์ดแวร์ให้, ECS Anywhere ลูกค้าใช้เซิร์ฟเวอร์เก่าตัวเอง"
+    ],
+    "costPerformance": [
+      "ช่วยประหยัดงบลงทุน Hardware ใหม่ เพราะนำเซิร์ฟเวอร์ที่มีอยู่มาทำเป็น Cluster แบบคลาวด์ได้"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "Amazon S3",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+S3",
+    "imageCaption": "S3 buckets for object storage with versioning and lifecycle policies.",
+    "purpose": [
+      "บริการ Object Storage แบบไร้ขีดจำกัด",
+      "ต้องเข้าใจ: Object storage, Versioning (เก็บเวอร์ชันเก่าได้), Lifecycle (ย้าย/ลบ อัตโนมัติ), Encryption (KMS), และ Replication (ข้าม Region/บัญชี)"
+    ],
+    "useCases": [
+      "Static Website: โฮสต์เว็บสแตติกคู่กับ CloudFront",
+      "Data Lake: แหล่งเก็บข้อมูลส่วนกลางสำหรับใช้วิเคราะห์"
+    ],
+    "pros": [
+      "ความทนทานของข้อมูลระดับ 11 9's (99.999999999%)",
+      "รองรับการเก็บข้อมูลได้ไม่จำกัดจำนวน"
+    ],
+    "cons": [
+      "ไม่เหมาะกับไฟล์ที่ถูกแก้ไขเฉพาะส่วน (Block storage) บ่อยๆ"
+    ],
+    "compare": [
+      "S3 vs EBS: S3 เก็บแบบ Object เข้าถึงทาง HTTP, EBS เก็บแบบ Block เข้าถึงเสมือนเสียบไดรฟ์"
+    ],
+    "costPerformance": [
+      "ใช้ S3 Intelligent-Tiering และ Lifecycle Policies เพื่อโยกไฟล์เก่าลง Glacier ประหยัดเงินมหาศาล"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "Amazon S3 Glacier",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+S3+Glacier",
+    "imageCaption": "Archive cold data securely and cost-effectively.",
+    "purpose": [
+      "บริการเก็บข้อมูลระยะยาว (Archive) ในราคาถูกมาก",
+      "ต้องเข้าใจ: Archive, Cheap storage, และ Retrieval time (เวลาที่ต้องรอในการดึงไฟล์กลับมา)"
+    ],
+    "useCases": [
+      "Compliance: เก็บ Log เก่าตามกฎหมายบังคับ 7 ปี"
+    ],
+    "pros": [
+      "ราคาถูกที่สุดในบรรดา Storage ทั้งหมด"
+    ],
+    "cons": [
+      "ดึงไฟล์กลับไม่ได้ทันที (ใช้เวลาหลักนาทีถึงชั่วโมงขึ้นอยู่กับ Retrieval options)",
+      "มีค่าดึงข้อมูล (Retrieval fees)"
+    ],
+    "compare": [
+      "Glacier Flexible Retrieval vs Deep Archive: Deep Archive ถูกที่สุดแต่รอดึงกลับนานกว่า (12-48 ชม.)"
+    ],
+    "costPerformance": [
+      "ตั้ง Lifecycle ของ S3 โยนเข้า Glacier เมื่อไฟล์ไม่ได้ใช้งานเกิน 90 วัน"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "Amazon EBS",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+EBS",
+    "imageCaption": "Block storage volumes attached to EC2.",
+    "purpose": [
+      "ดิสก์สำหรับเชื่อมต่อเข้ากับ EC2 (Block Storage)",
+      "ต้องเข้าใจ: Block storage for EC2, ประเภท gp3 (คุ้มค่าสุด) / io2 (แรงสุด), และ Snapshot"
+    ],
+    "useCases": [
+      "OS Boot Drive: เป็นไดรฟ์ติดตั้งระบบปฏิบัติการของ EC2",
+      "Database Storage: ใช้ทำ Volume หลักสำหรับระบบ RDBMS"
+    ],
+    "pros": [
+      "ความเร็วและ IOPS สูงมาก",
+      "รองรับการทำ Snapshot กลับไปยัง S3 เพื่อ Backup"
+    ],
+    "cons": [
+      "ถูกล็อคกับ Availability Zone (AZ) เอาไปต่อเครื่องข้าม AZ ตรงๆ ไม่ได้"
+    ],
+    "compare": [
+      "EBS vs Instance Store: EBS เก็บถาวร, Instance Store ข้อมูลหายถ้าปิดเครื่อง"
+    ],
+    "costPerformance": [
+      "ใช้ Volume แบบ gp3 ซึ่งให้ความคุ้มค่าสูงสุด ได้ IOPS พื้นฐานสูงแบบฟรีๆ"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "Amazon EFS",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+EFS",
+    "imageCaption": "Shared file system across multiple AZs.",
+    "purpose": [
+      "บริการระบบไฟล์แชร์ส่วนกลาง",
+      "ต้องเข้าใจ: Shared Linux file system (NFS), สามารถทำงานแบบ Multi-AZ"
+    ],
+    "useCases": [
+      "Content Management Systems: เครื่องเว็บเซิร์ฟเวอร์หลายเครื่องใช้ไฟล์โฟลเดอร์เดียวกัน (เช่น WordPress)"
+    ],
+    "pros": [
+      "ขยายขนาดพื้นที่อัตโนมัติ (Elastic)",
+      "หลายพัน EC2 สามารถเชื่อมต่อและอ่านเขียนพร้อมกันได้"
+    ],
+    "cons": [
+      "ราคาสูงกว่า EBS ในพื้นที่เท่ากัน",
+      "ใช้กับ Windows ไม่ได้ (รองรับแต่ Linux)"
+    ],
+    "compare": [
+      "EFS vs FSx for Windows: EFS ใช้กับ Linux, FSx ใช้กับ Windows"
+    ],
+    "costPerformance": [
+      "เปิดฟีเจอร์ EFS-IA (Infrequent Access) เพื่อลดต้นทุนไฟล์ที่ไม่ค่อยได้เรียก"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "Amazon FSx",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+FSx",
+    "imageCaption": "High performance managed file systems.",
+    "purpose": [
+      "ระบบไฟล์องค์กรที่จัดการให้แบบ Managed Service",
+      "ต้องเข้าใจ: รองรับระบบเฉพาะทาง เช่น Windows (SMB/AD), Lustre (HPC Computing), NetApp ONTAP, OpenZFS"
+    ],
+    "useCases": [
+      "Windows App Migration: ย้ายระบบของบริษัทที่ต้องใช้ Active Directory"
+    ],
+    "pros": [
+      "ทำงานเป็นเนื้อเดียวกับระบบเดิมใน On-premises (Native compatibility)"
+    ],
+    "cons": [
+      "มี Learning curve ถ้าไม่เคยใช้ระบบของค่ายเหล่านั้น"
+    ],
+    "compare": [
+      "FSx Lustre vs S3: Lustre ดึงข้อมูลจาก S3 มาประมวลผลความเร็วระดับเสี้ยววิใน Cluster ได้ดีกว่า (HPC)"
+    ],
+    "costPerformance": [
+      "เลือกประเภท FSx ให้เหมาะสม เพราะค่าใช้จ่ายของ Lustre ตอนรันยาวๆ ค่อนข้างสูง"
+    ]
+  },
+  {
+    "category": "Storage",
+    "serviceName": "AWS Backup & Storage Gateway",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Backup+and+Storage+Gateway",
+    "imageCaption": "Centralized backup policies and hybrid storage solutions.",
+    "purpose": [
+      "บริการสำรองข้อมูลและเชื่อมต่อคลาวด์",
+      "ต้องเข้าใจ AWS Backup: Centralized backup (จัดการรวมศูนย์สำหรับ EC2, RDS, DynamoDB)",
+      "ต้องเข้าใจ Storage Gateway: Hybrid storage (On-prem + AWS) เชื่อม S3 ลงมาให้ Server ในบริษัทเห็นเป็น Local drive"
+    ],
+    "useCases": [
+      "Disaster Recovery: สร้างตารางเวลาแบคอัปรายวันรวมที่เดียวด้วย AWS Backup",
+      "Hybrid Cloud: ใช้ Storage Gateway (File/Volume/Tape) เก็บไฟล์แบบ Local cache"
+    ],
+    "pros": [
+      "ลดความซับซ้อนในการจัดการ Script แบคอัป",
+      "Gateway ช่วยอุดปัญหาแบนด์วิธอินเทอร์เน็ตไม่พอ"
+    ],
+    "cons": [
+      "Storage Gateway มีค่าเปิดบริการตัว Appliance/VM รายเดือน"
+    ],
+    "compare": [
+      "Storage Gateway File vs Volume: File เซฟเป็น S3 object หยิบมาดูบนคลาวด์ได้, Volume เป็น Block เก็บใน EBS snapshot"
+    ],
+    "costPerformance": [
+      "จัดเก็บเทปคาสเซ็ทเก่าด้วย Tape Gateway ลงสู่ S3 Glacier ประหยัดกว่าการเช่าโกดังเก็บฮาร์ดแวร์จริง"
+    ]
+  },
+  {
+    "category": "Database",
+    "serviceName": "Amazon RDS",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+RDS",
+    "imageCaption": "Relational DB with Multi-AZ and Read Replicas.",
+    "purpose": [
+      "บริการฐานข้อมูลเชิงสัมพันธ์ (SQL)",
+      "ต้องเข้าใจ: Relational DB, การทำ Multi-AZ (กันระบบล่ม), Read Replica (แยกโหลดอ่าน), และ Automated backup"
+    ],
+    "useCases": [
+      "Enterprise Web Apps: ใช้ MySQL/PostgreSQL เป็น Backend",
+      "Disaster Recovery: เปิด Multi-AZ เพื่อทำ Synchronous replication สำรองข้อมูลข้ามโซนอัตโนมัติ"
+    ],
+    "pros": [
+      "ไม่ต้องกังวลเรื่องการ Patch DB Engine หรือตั้งค่า OS",
+      "มีโครงสร้างพร้อมขยายการอ่านผ่าน Read Replicas ได้ง่าย"
+    ],
+    "cons": [
+      "ผู้ใช้ไม่สามารถเข้าถึง Host/OS ผ่าน SSH ได้",
+      "การ Scale เครื่องขึ้นต้องมีจังหวะ Restart (Downtime เล็กน้อย)"
+    ],
+    "compare": [
+      "RDS vs Aurora: RDS มาตรฐานดีและถูกกว่าในตอนต้น, Aurora แรงทนแต่แพงกว่า"
+    ],
+    "costPerformance": [
+      "ปิดเครื่องเวลากลางคืนหากใช้แค่ Test, ซื้อ Reserved Instances สำหรับระบบ Production"
+    ]
+  },
+  {
+    "category": "Database",
+    "serviceName": "Amazon Aurora & Serverless",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+Aurora",
+    "imageCaption": "High-performance auto-scaling relational database.",
+    "purpose": [
+      "ฐานข้อมูล RDBMS ระดับโลกที่ออกแบบมาเพื่อคลาวด์ (ใช้ MySQL/PostgreSQL)",
+      "ต้องเข้าใจ Aurora: High-performance, ชิ่งข้อมูล 6 ชุดใน 3 โซน (Replication), Global Database",
+      "ต้องเข้าใจ Aurora Serverless: Auto scale relational workload (สเกล CPU/RAM อัตโนมัติ)"
+    ],
+    "useCases": [
+      "Global Scale SaaS: แอปพลิเคชันระดับโลกที่มีคนเข้าถึงสูงและทนหน่วงไม่ได้",
+      "Spiky Workloads: อีคอมเมิร์ซที่คนทะลักเวลามีโปร แจกโค้ด (ใช้ Aurora Serverless)"
+    ],
+    "pros": [
+      "Failover ไวมาก ไวกว่า RDS มาตรฐาน",
+      "Serverless ไม่ต้องระบุขนาดเครื่องไว้ล่วงหน้า"
+    ],
+    "cons": [
+      "ราคาสูงกว่าแพ็คเกจปกติของ RDS",
+      "รองรับแค่ MySQL และ PostgreSQL เท่านั้น"
+    ],
+    "compare": [
+      "Aurora vs DynamoDB: Aurora ใช้ภาษา SQL, DynamoDB ใช้ NoSQL (Key-value)"
+    ],
+    "costPerformance": [
+      "ใช้ Aurora Serverless v2 สำหรับระบบที่คาดเดาโหลดไม่ได้เพื่อประหยัดเงินตอนคนน้อย"
+    ]
+  },
+  {
+    "category": "Database",
+    "serviceName": "Amazon DynamoDB",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+DynamoDB",
+    "imageCaption": "NoSQL key-value DB with global tables and DAX.",
+    "purpose": [
+      "บริการฐานข้อมูล NoSQL แบบเร็วพิเศษ",
+      "ต้องเข้าใจ: NoSQL key-value, Partition key, GSI/LSI (ดัชนีการค้นหา), DAX (แคชฐานข้อมูล), Global Tables (Active-Active ข้ามโลก)"
+    ],
+    "useCases": [
+      "Gaming/IoT: แพลตฟอร์มที่ต้องอัปเดตสถานะหลักล้านครั้งต่อวินาทีแบบหน่วงไม่ได้",
+      "Session Store: เก็บสถานะล็อกอิน หรือ Shopping Cart"
+    ],
+    "pros": [
+      "สเกลไม่มีขีดจำกัด ไม่ต้องเปิดเซิร์ฟเวอร์",
+      "ทำงานร่วมกับ Lambda ได้อย่างไร้รอยต่อ (DynamoDB Streams)"
+    ],
+    "cons": [
+      "คิวรี่ข้ามตาราง (Joins) ทำไม่ได้",
+      "การออกแบบ Partition key ผิดอาจทำให้เกิดคอขวดแบนด์วิธ (Hot partitions)"
+    ],
+    "compare": [
+      "DynamoDB vs DocumentDB: DynamoDB Native กับค่าย AWS จัดๆ เน้น Key-value, DocumentDB เข้ากันได้กับฐานข้อมูลรูปแบบ MongoDB"
+    ],
+    "costPerformance": [
+      "ใช้ On-Demand Capacity ในช่วงแรกรอดูสถิติ ทราบแล้วค่อยเปลี่ยนเป็น Provisioned เพื่อให้ถูกลง",
+      "ใช้ DAX เพื่อลดต้นทุน Read Capacity ในกรณีข้อมูลถูกอ่านซ้ำๆ"
+    ]
+  },
+  {
+    "category": "Database",
+    "serviceName": "Amazon ElastiCache",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+ElastiCache",
+    "imageCaption": "In-memory caching for Redis and Memcached.",
+    "purpose": [
+      "บริการ In-memory Cache ช่วยลดภาระฐานข้อมูลหลัก",
+      "ต้องเข้าใจ: Redis/Memcached cache, Reduce DB load"
+    ],
+    "useCases": [
+      "Leaderboards / Session Data: โหลดโชว์อันดับเกม หรือค่าแคชจากผลคิวรี่ที่มีคนเรียกดูถี่ๆ",
+      "Real-time Chat: ใช้ Pub/Sub ของ Redis ในการสร้างห้องแชท"
+    ],
+    "pros": [
+      "ความเร็วระดับเสี้ยวของมิลลิวินาที (Sub-millisecond latency)",
+      "ลดภาระคิวรี่ (Read load) ให้ RDS มหาศาล"
+    ],
+    "cons": [
+      "ข้อมูลเก็บใน RAM ถ้าเกิดเหตุไฟดับหรือระบบรีสตาร์ทข้อมูลที่ไม่ได้เซฟลงดิสก์จะหาย"
+    ],
+    "compare": [
+      "Redis vs Memcached: Redis รองรับข้อมูลซับซ้อน (Lists, Sets) และทำแบคอัปได้, Memcached ง่ายสุด โง่สุด ทิ้งขว้างข้อมูลได้ทันที"
+    ],
+    "costPerformance": [
+      "แคชที่ ElastiCache ถูกกว่าการไป Scale เครื่อง RDS ใหญ่ๆ เพื่อมารับโหลดการอ่าน"
+    ]
+  },
+  {
+    "category": "Database",
+    "serviceName": "Redshift & Specialty DBs",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Redshift+and+Specialty",
+    "imageCaption": "Data warehouse, DocumentDB, Neptune, and Keyspaces.",
+    "purpose": [
+      "ฐานข้อมูลเฉพาะทาง (Specialty Databases)",
+      "ต้องเข้าใจ Redshift: Data warehouse / Analytics สำหรับการวิเคราะห์ (OLAP) ขนาดใหญ่โต",
+      "ต้องเข้าใจ DocumentDB: MongoDB-compatible document DB (JSON Document)",
+      "ต้องเข้าใจ Neptune: Graph database สำหรับหาความสัมพันธ์ (เพื่อนของเพื่อน)",
+      "ต้องเข้าใจ Keyspaces: Cassandra-compatible DB (NoSQL แนวคอลัมน์กว้างแบบคลัสเตอร์)"
+    ],
+    "useCases": [
+      "Redshift: ส่งข้อมูลขายรายปีเข้า BI Dashboard หาเทรนด์",
+      "Neptune: ทำระบบแนะนำสินค้า (Recommendation engine) และตรวจการทุจริตแบบลูกโซ่",
+      "DocumentDB: ย้ายระบบเก่าที่เขียนโค้ดด้วย MongoDB มาลงคลาวด์"
+    ],
+    "pros": [
+      "ลดภาระการต้องไปเซ็ตอัประบบฐานข้อมูลที่มีความซับซ้อนด้วยตนเอง"
+    ],
+    "cons": [
+      "หากเลือกฐานข้อมูลไม่เหมาะกับพฤติกรรมข้อมูล (Data Pattern) อาจทำให้ระบบอืดและมีราคาที่ต้องจ่ายแพงมาก"
+    ],
+    "compare": [
+      "OLTP (RDS) vs OLAP (Redshift): RDS รับ transaction การซื้อขายหลักล้าน, Redshift ทำรีพอร์ตว่าสรุปขายได้กี่ชิ้นเพื่อตัดสินใจ"
+    ],
+    "costPerformance": [
+      "Redshift Serverless ช่วยให้ไม่ต้องเปิดคลัสเตอร์หลักทิ้งไว้ 24 ชั่วโมงตอนกลางคืนไม่มีคนวิเคราะห์รีพอร์ต"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "Amazon VPC",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+VPC",
+    "imageCaption": "VPC containing Subnets, Route Tables, and Gateways.",
+    "purpose": [
+      "ระบบเครือข่ายส่วนตัวเสมือนบนคลาวด์",
+      "ต้องเข้าใจ: Subnet (วงย่อย), Route table (บอกทาง), IGW (ประตูออกเน็ต), NAT (ให้เซิร์ฟเวอร์ไพรเวทออกเน็ตแต่คนอื่นเข้าไม่ได้), Endpoint (วิ่งในระบบ AWS ไม่ผ่านเน็ต), SG (Stateful ไฟร์วอลล์ระดับเครื่อง), NACL (Stateless ไฟร์วอลล์ระดับวง)"
+    ],
+    "useCases": [
+      "Secure App Deployment: จับ Web Server ใส่ Public subnet และ Database ใส่ Private subnet"
+    ],
+    "pros": [
+      "ควบคุมเครือข่ายแบบแยกส่วนได้อย่างสมบูรณ์"
+    ],
+    "cons": [
+      "คอนฟิกซับซ้อน ถ้าตั้งค่าผิดเครื่องจะเชื่อมต่ออินเทอร์เน็ตไม่ได้"
+    ],
+    "compare": [
+      "SG vs NACL: SG เป็นระดับ Instance และมีสถานะ (Stateful), NACL เป็นระดับ Subnet และไม่มีสถานะ (Stateless)"
+    ],
+    "costPerformance": [
+      "ประหยัดค่า NAT Gateway Data transfer ด้วยการใช้ VPC Gateway Endpoints วิ่งหา S3 ทราฟฟิกจะฟรี"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "Amazon Route 53",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+Route+53",
+    "imageCaption": "DNS service with routing policies and health checks.",
+    "purpose": [
+      "บริการ Domain Name System (DNS) บนระบบคลาวด์",
+      "ต้องเข้าใจ: DNS, Routing policy (Simple, Weighted, Latency, Failover, Geolocation), Health check"
+    ],
+    "useCases": [
+      "Global Routing: แยกผู้ใช้ในไทยให้เข้าเซิร์ฟเวอร์สิงคโปร์ และผู้ใช้อเมริกาให้เข้าอเมริกาเหนือ",
+      "Disaster Recovery: เปลี่ยนทาง (Failover) ไปยังเซิร์ฟเวอร์สำรองถ้าระบบหลักพัง"
+    ],
+    "pros": [
+      "SLA 100% Availability",
+      "ใช้ Alias Records โยกโดเมนหาบริการ AWS ตัวอื่นได้ฟรีและเสถียรกว่า CNAME"
+    ],
+    "cons": [
+      "ค่าใช้จ่ายในการคิวรี่อาจสูงถ้าระบบรับโหลดมหาศาล"
+    ],
+    "compare": [
+      "Route 53 vs CloudFront: Route 53 แค่บอกทางไปหาเซิร์ฟเวอร์, CloudFront ดึงไฟล์มาเซฟแล้วส่งให้คนดูเลย"
+    ],
+    "costPerformance": [
+      "ใช้ Alias Records ชี้หา AWS Resources แทนการใช้ CNAME เพื่อลดจำนวนการประมวลผลคำค้นหา (ประหยัดค่า Query)"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "Amazon CloudFront",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+CloudFront",
+    "imageCaption": "CDN caching content at Edge Locations.",
+    "purpose": [
+      "บริการเครือข่ายส่งมอบคอนเทนต์ (CDN) เพื่อกระจายไฟล์และเว็บทั่วโลกให้โหลดไวขึ้น",
+      "ต้องเข้าใจ: CDN, Caching, Edge location (จุดกระจายสัญญาณ), OAC/OAI (ป้องกันไม่ให้คนโหลดไฟล์จาก S3 ตรงๆ ต้องผ่าน CloudFront เท่านั้น)"
+    ],
+    "useCases": [
+      "Video Streaming / Static Sites: โหลดรูป โหลดวิดีโอ หรือหน้าเว็บ HTML ด้วยความเร็วสูงสุด",
+      "DDoS Protection: ซ่อนเซิร์ฟเวอร์หลักแล้วเอา CloudFront บังหน้าเพื่อกันยิง"
+    ],
+    "pros": [
+      "ลดภาระโหลด (Offload) ของเซิร์ฟเวอร์ได้อย่างมหาศาล",
+      "ผสานงานร่วมกับ WAF ดักจับแฮกเกอร์ตรง Edge Location ก่อนถึง Backend"
+    ],
+    "cons": [
+      "ไฟล์ที่อัปเดตอาจต้องถูกสั่ง Invalidation (เคลียร์แคช) ซึ่งอาจมีค่าใช้จ่ายถ้ายกเลิกบ่อย"
+    ],
+    "compare": [
+      "CloudFront vs Global Accelerator: CloudFront แคชไฟล์(HTTP/S), Global Accelerator ช่วยเร่งความเร็วการวิ่งเส้นทางเน็ตให้แอประดับ TCP/UDP โดยไม่แคช"
+    ],
+    "costPerformance": [
+      "โยน Traffic ให้ CloudFront 캐ชไว้เยอะๆ ช่วยลดค่า Data Transfer ขาออกของ EC2 ได้"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "VPN, Direct Connect & Transit GW",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Hybrid+Network",
+    "imageCaption": "Hybrid connections from On-Premises to AWS.",
+    "purpose": [
+      "เครื่องมือเชื่อมต่อข้ามเครือข่ายและ Hybrid Cloud",
+      "ต้องเข้าใจ Direct Connect: Private dedicated connection (ลากสายเคเบิลจากบริษัทเข้า AWS โดยตรง ไม่ผ่านอินเทอร์เน็ต)",
+      "ต้องเข้าใจ Site-to-Site VPN: Encrypted VPN over internet (อุโมงค์เข้ารหัสผ่านเน็ตบ้านต่อ 2 ออฟฟิศเข้าด้วยกัน)",
+      "ต้องเข้าใจ Client VPN: User connects to VPC (พนักงาน WFH ล็อกอิน VPN เข้า AWS)",
+      "ต้องเข้าใจ Transit Gateway: Hub for many VPC/on-prem connections (ศูนย์กลางรวมสายให้เป็นระเบียบ)"
+    ],
+    "useCases": [
+      "Enterprise Hybrid Cloud: บริษัทที่มีสาขา 10 แห่งต่อสายเข้า AWS",
+      "Data Center Migration: เชื่อม Direct Connect เพื่อโยกย้ายข้อมูลจำนวนมหาศาลด้วยความเร็วระดับ 10-100Gbps"
+    ],
+    "pros": [
+      "Transit Gateway ช่วยลดความรกรุงรัง (Spaghetti network) ของการทำ VPC Peering จำนวนมาก"
+    ],
+    "cons": [
+      "Direct Connect มีค่าติดตั้งและค่าเช่าพอร์ตสูงและใช้เวลาตั้งค่านานเป็นเดือน",
+      "Transit Gateway มีค่าบริการประมวลผลข้อมูลต่อ GB ตลอดเวลา"
+    ],
+    "compare": [
+      "Direct Connect vs VPN: Direct Connect คงที่ เร็ว ปลอดภัย (แพง), VPN วิ่งบนอินเทอร์เน็ต เร็วช้าตามผู้ให้บริการอินเทอร์เน็ต (ถูกสร้างไว)"
+    ],
+    "costPerformance": [
+      "สร้าง Site-to-Site VPN ไว้เป็นเส้นสำรอง (Backup) ของเส้น Direct Connect"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "AWS PrivateLink",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+PrivateLink",
+    "imageCaption": "Secure private service access via PrivateLink endpoints.",
+    "purpose": [
+      "บริการสร้างช่องทางส่วนตัวระหว่าง VPC ไม่ให้ Traffic หลุดออกสู่โลกอินเทอร์เน็ต",
+      "ต้องเข้าใจ: Private service access (ดึงแอปพันธมิตรหรือ AWS service มาโผล่เป็น IP ในวงเราเลย)"
+    ],
+    "useCases": [
+      "SaaS Integrations: บริษัท SaaS ยิงระบบให้ลูกค้าใช้ในวงปิด",
+      "VPC Endpoints (Interface): ดึง SQS, SNS มาวิ่งผ่าน Private IP ไม่ต้องติด Internet Gateway"
+    ],
+    "pros": [
+      "ความปลอดภัยสูง ข้อมูลไม่ถูกดักจับผ่าน Public Internet",
+      "แก้ไขปัญหา IP ชนกัน (Overlapping IPs) ได้"
+    ],
+    "cons": [
+      "มีราคาที่ต้องจ่ายต่อ Endpoint รายชั่วโมงบวกกับปริมาณข้อมูลที่ส่ง"
+    ],
+    "compare": [
+      "PrivateLink vs VPC Peering: Peering เปิดทะลุหากันหมด, PrivateLink ยอมให้ทะลุเข้าใช้งานเฉพาะเซอร์วิสตัวเดียวเท่านั้น (ปลอดภัยกว่า)"
+    ],
+    "costPerformance": [
+      "หากใช้ S3 หรือ DynamoDB ให้ใช้ Gateway Endpoint ดีกว่า Interface Endpoint(PrivateLink) เพราะฟรี"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "Global Accelerator & Wavelength",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Global+Accelerator",
+    "imageCaption": "Improving network paths and 5G latency.",
+    "purpose": [
+      "เพิ่มประสิทธิภาพและลดความหน่วงในเครือข่าย",
+      "ต้องเข้าใจ Global Accelerator: Improve global TCP/UDP performance (มี IP นิ่งๆ 2 ตัว รับทราฟฟิกแล้วดันวิ่งผ่านสาย AWS Backbone ส่วนตัวที่เร็วกว่าเน็ตปกติ)",
+      "ต้องเข้าใจ Wavelength: Ultra-low latency edge for telco/5G (วางเซิร์ฟเวอร์ไว้ในเครือข่ายมือถือ เพื่อให้ 5G ต่อติดในเสี้ยววินาที)"
+    ],
+    "useCases": [
+      "Multiplayer Gaming: ใช้ Global Accelerator แก้ปัญหาคนเล่นกระตุกเพราะเน็ตข้ามประเทศ",
+      "Self-Driving Cars: ประมวลผลภาพกล้อง 5G ด้วย Wavelength เพื่อเบรกฉุกเฉินได้ทัน"
+    ],
+    "pros": [
+      "Global Accelerator ให้ Anycast IP แบบ Static ใช้งานง่าย ไม่ต้องรอ DNS เปลี่ยนเหมือน Route 53"
+    ],
+    "cons": [
+      "ไม่ทำการแคชข้อมูลใดๆ และราคาแพงตามปริมาณข้อมูล (Premium data transfer)"
+    ],
+    "compare": [
+      "Global Accelerator vs CloudFront: CloudFront เอาไว้แคช HTTP/S, GA เอาไว้เร่งสปีดสายเน็ต TCP/UDP โดยไม่แคช"
+    ],
+    "costPerformance": [
+      "ใช้งานเมื่อแอปต้องการรักษาชีวิต (เกมแข่งขัน/เทรดหุ้น) ที่ทนดีเลย์แม้แต่วินาทีเดียวไม่ได้"
+    ]
+  },
+  {
+    "category": "Integration",
+    "serviceName": "Amazon API Gateway",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Amazon+API+Gateway",
+    "imageCaption": "Managed API front door routing traffic to Lambda and other backends.",
+    "purpose": [
+      "บริการจัดการ API รองรับการตีตั๋วหน้าด่าน (Front door) ก่อนเข้าสู่ระบบหลังบ้าน",
+      "ต้องเข้าใจ: Managed API front door, รองรับ REST, HTTP และ WebSocket"
+    ],
+    "useCases": [
+      "Serverless Backend: เป็นด่านหน้ารับ HTTP ยิงต่อให้ Lambda (API Gateway + Lambda + DynamoDB)"
+    ],
+    "pros": [
+      "มีระบบการจัดการข้อจำกัด (Throttling) และแคช (Caching) ไว้รับมือแฮกเกอร์",
+      "เชื่อมกับ Cognito เพื่อเช็ก Token (JWT) การเข้าสู่ระบบของลูกค้าได้เลยแบบไม่ต้องเขียนโค้ด"
+    ],
+    "cons": [
+      "มีข้อจำกัดเวลาทำงานสูงสุดที่ 29 วินาที ถ้าระบบหลังบ้านตอบช้ากว่านั้นก็จะโดนตัด (Timeout)"
+    ],
+    "compare": [
+      "API Gateway vs ALB: ALB รับโหลดได้เยอะๆ ทนทานและถูกกว่าในระบบใหญ่, API Gateway เก่งเรื่องระบบ Token กรอง API และเป็นคู่หูของ Lambda แบบ Native"
+    ],
+    "costPerformance": [
+      "ใช้ HTTP API แทน REST API หากแอปไม่ต้องการฟีเจอร์ขั้นสูง เพื่อลดราคาประหยัดขึ้น 70%"
+    ]
+  },
+  {
+    "category": "Integration",
+    "serviceName": "AWS Amplify & Device Farm",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Amplify",
+    "imageCaption": "Frontend integration tools and testing.",
+    "purpose": [
+      "เครื่องมือด้านการพัฒนา Frontend และมือถือ",
+      "ต้องเข้าใจ Amplify: Frontend/mobile app hosting + backend integration (เขียนเว็บ React/Vue ให้ต่อ Backend AWS ง่ายๆ)",
+      "ต้องเข้าใจ Device Farm: Test mobile/web apps on devices (คลังเก็บมือถือจริงนับพันเครื่องให้เช่าเทสแอป)"
+    ],
+    "useCases": [
+      "Full-stack Serverless: ใช้ Amplify สร้างหน้าล็อกอิน, ดึงข้อมูล API, และอัปโหลดไฟล์ได้อย่างรวดเร็วผ่านไลบรารี",
+      "QA Testing: เอาไฟล์ APK/IPA ไปรันเทสบน iPhone จริงๆ บนคลาวด์เพื่อดูว่าจอแตกหรือแอปแครชไหม"
+    ],
+    "pros": [
+      "Amplify ลดเวลาในการศึกษา AWS Services ของทีม Frontend Developer มหาศาล"
+    ],
+    "cons": [
+      "หากโปรเจกต์มีความซับซ้อนหลุดจากมาตรฐานของ Amplify มักจะแก้ไขและปรับแต่งโครงสร้างได้ลำบาก"
+    ],
+    "compare": [
+      "Amplify vs CloudFormation: Amplify เน้นทีมเว็บและมือถือ, CloudFormation เน้นทีม Infrastructure คอร์หลัก"
+    ],
+    "costPerformance": [
+      "Amplify Hosting เหมาะกับการทำโฮสติ้งหน้าเว็บแบบง่ายๆ คู่มือ Deploy ขึ้นทันทีพร้อมผูกโดเมน"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "IAM & Identity Center",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=IAM+and+Identity+Center",
+    "imageCaption": "Managing identities and permissions.",
+    "purpose": [
+      "ระบบจัดการยืนยันตัวตนและการให้สิทธิ์เข้าถึงของ AWS",
+      "ต้องเข้าใจ IAM: User (คน), Group (กลุ่ม), Role (สิทธิ์ชั่วคราวให้แอป/เซิร์ฟเวอร์), Policy (JSON ระบุสิทธิ์), Least privilege (ให้สิทธิ์เท่าที่จำเป็น)",
+      "ต้องเข้าใจ IAM Identity Center (AWS SSO): Centralized workforce access (ระบบล็อกอินศูนย์กลางผ่านค่ายบริษัทแบบ Active Directory/SAML)"
+    ],
+    "useCases": [
+      "Securing AWS: ให้ Role แก่ EC2 เพื่อดึงข้อมูลใน S3 โดยไม่ต้องฝังรหัสผ่าน",
+      "Multi-Account Login: พนักงานใช้หน้าเว็บเดียวล็อกอินด้วยรหัสผ่านบริษัท แล้วกระโดดเข้า AWS Account ต่างๆ ได้เลย"
+    ],
+    "pros": [
+      "ไม่มีค่าบริการ (ฟรี) และควบคุมได้แบบละเอียดลึกสุดๆ"
+    ],
+    "cons": [
+      "นโยบาย JSON (Policy) อาจเขียนผิดหรือสร้างรูรั่วถ้าใช้ดอกจัน (*) เยอะไป"
+    ],
+    "compare": [
+      "IAM User vs Identity Center: สร้าง IAM User ทีละคนล้าสมัยแล้ว ปัจจุบันแนะนำให้บริษัทใช้ Identity Center ทำ SSO"
+    ],
+    "costPerformance": [
+      "เปิดใช้ IAM Access Analyzer เพื่อเช็กว่ามีทรัพยากรไหนเผลอเปิดสาธารณะหรือไม่ (ฟรี)"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "Encryption (KMS & CloudHSM)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=KMS+and+CloudHSM",
+    "imageCaption": "Encryption key management and hardware security.",
+    "purpose": [
+      "บริการสร้างและจัดเก็บกุญแจเข้ารหัส (Encryption Keys)",
+      "ต้องเข้าใจ KMS: Encryption key management (AWS จัดการฮาร์ดแวร์ตู้เซฟให้ ผูกกับ IAM ได้)",
+      "ต้องเข้าใจ CloudHSM: Dedicated HSM (ลูกค้าได้ตู้เซฟแยกเดี่ยวเลยผ่านมาตรฐานระดับสูง ควบคุมเต็มตัว)"
+    ],
+    "useCases": [
+      "Data Protection: เข้ารหัสไฟล์ S3 (SSE-KMS) และเข้ารหัสข้อมูล EBS Volume",
+      "Compliance: ตู้ CloudHSM ใช้เก็บกุญแจสำคัญระดับประเทศที่กฎหมายบังคับไม่ให้ใช้ระบบแชร์"
+    ],
+    "pros": [
+      "KMS เชื่อมต่อกับทุก Services ของ AWS ได้อย่างง่ายดาย",
+      "สั่งให้ทำการ Rotate Key ประจำปีอัตโนมัติได้"
+    ],
+    "cons": [
+      "KMS มีลิมิต 4KB ต่อคำสั่งเข้ารหัส (ต้องทำ Envelope Encryption แทนสำหรับไฟล์ใหญ่ๆ)",
+      "CloudHSM มีค่าใช้จ่ายเป็นรายชั่วโมงแพงมาก"
+    ],
+    "compare": [
+      "KMS vs CloudHSM: KMS แบบ Shared ดูแลสบาย, CloudHSM แบบเช่าเหมาตู้ฮาร์ดแวร์ FIPS 140-2 Level 3"
+    ],
+    "costPerformance": [
+      "ใช้ Data Key Caching ช่วยลดจำนวนการเรียก API เข้าไปที่ KMS เพื่อประหยัดค่าบริการ"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "AWS Secrets Manager",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Secrets+Manager",
+    "imageCaption": "Store and rotate secrets like database passwords securely.",
+    "purpose": [
+      "แหล่งเก็บรหัสผ่าน (Credentials) อย่างปลอดภัย",
+      "ต้องเข้าใจ: Store/rotate secrets (เก็บรหัสและแอบหมุนเปลี่ยนรหัสหลังบ้านอัตโนมัติ)"
+    ],
+    "useCases": [
+      "Database Access: เลิกเขียนรหัสผ่านฐานข้อมูลทิ้งไว้ใน Source Code ให้เปลี่ยนมาดึงผ่าน Secrets Manager แทนตอนรัน",
+      "Third-party API Keys: เก็บกุญแจ Stripe/Facebook ให้ Lambda เรียกใช้"
+    ],
+    "pros": [
+      "ระบบผูกกับการทำ Rotation กับ AWS RDS ได้ทันที (เปลี่ยนรหัส DB อัตโนมัติทุกๆ 30 วันไม่ให้กระทบแอป)"
+    ],
+    "cons": [
+      "ราคาแพงกว่า Systems Manager Parameter Store เล็กน้อย"
+    ],
+    "compare": [
+      "Secrets Manager vs SSM Parameter Store: SSM ฟรีสำหรับเก็บบทสคริปต์/คอนฟิก, Secrets Manager ทำ Rotation อัตโนมัติได้แต่มีค่าบริการ"
+    ],
+    "costPerformance": [
+      "สามารถนำไปแคชในฝั่งแอปพลิเคชันเพื่อลดจำนวนครั้งที่เรียก API ลง"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "WAF & Shield",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=WAF+and+Shield",
+    "imageCaption": "Web app firewall and DDoS protection.",
+    "purpose": [
+      "กำแพงไฟป้องกันเว็บไซต์จากการโจมตี",
+      "ต้องเข้าใจ WAF: Web app firewall (สกัดกั้น SQL Injection, XSS, บล็อก IP เป็นรายประเทศ)",
+      "ต้องเข้าใจ Shield: DDoS protection (ป้องกันการยิงทราฟฟิกป่วนให้เซิร์ฟเวอร์ล่ม)"
+    ],
+    "useCases": [
+      "Web Protection: ติดตั้ง WAF ไว้หน้า ALB หรือ CloudFront เพื่อกัน Bot ถล่ม",
+      "Enterprise Defense: ซื้อ Shield Advanced เพื่อรับประกันค่าใช้จ่ายที่อาจพุ่งกระฉูดเวลามี DDoS"
+    ],
+    "pros": [
+      "Shield Standard เปิดใช้งานฟรีป้องกันเลเยอร์ 3/4 ได้อัตโนมัติทั่วโลก"
+    ],
+    "cons": [
+      "WAF อาจมีความซับซ้อนในการเขียน Rule ถ้าตั้งค่าตึงไปผู้ใช้งานจริงอาจเข้าเว็บไม่ได้ (False Positive)"
+    ],
+    "compare": [
+      "WAF vs Shield: WAF กันแฮกเกอร์ฝังโค้ดและเจาะเว็บ (Layer 7), Shield กันคนยิงทราฟฟิกขยะใส่จนเครื่องเต็ม (Layer 3/4)"
+    ],
+    "costPerformance": [
+      "Shield Advanced มีราคา 3,000 USD ต่อเดือน (เหมาะเฉพาะ Enterprise ที่ซีเรียสจริงจัง)"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "Threat Detection (GuardDuty, Macie, Inspector)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Threat+Detection",
+    "imageCaption": "Machine learning driven threat detection and vulnerability scanning.",
+    "purpose": [
+      "ระบบตรวจจับภัยคุกคามอัตโนมัติ",
+      "ต้องเข้าใจ GuardDuty: Threat detection (ยามเฝ้าระวัง วิเคราะห์ Log ด้วย Machine Learning หาความผิดปกติ)",
+      "ต้องเข้าใจ Inspector: Vulnerability scanning (หมอตรวจสุขภาพแอปฯ แสกนหาซอฟต์แวร์ที่ไม่อัปเดต/ช่องโหว่)",
+      "ต้องเข้าใจ Macie: Sensitive data discovery (สุนัขดมกลิ่น แสกนหาเลขบัตรเครดิต/พาสปอร์ต ที่หลุดอยู่ใน S3)"
+    ],
+    "useCases": [
+      "Intrusion Detection: GuardDuty เตือนเมื่อมี IP จากประเทศแปลกๆ เข้ามาแฮก EC2 หรือเจาะรหัสผ่าน",
+      "Data Compliance: Macie ตรวจพบว่าแอดมินเผลอโยนไฟล์ Excel ที่มี PII (ข้อมูลส่วนบุคคล) ใส่ลง S3"
+    ],
+    "pros": [
+      "เปิดปุ่มเดียวทำงานเบื้องหลังทันที ไม่ต้องติดตั้ง Agent (สำหรับ GuardDuty และ Macie)"
+    ],
+    "cons": [
+      "Inspector จำเป็นต้องใช้ SSM Agent ติดตั้งลงบนเซิร์ฟเวอร์เพื่อให้เข้าสแกนลึกได้",
+      "Macie ค่าใช้จ่ายแสกนไฟล์มหาศาลจะแพงมาก"
+    ],
+    "compare": [
+      "GuardDuty vs Inspector: GuardDuty ตรวจจับพฤติกรรมผิดปกติขณะใช้งานจริง, Inspector ตรวจหาช่องโหว่ซอฟต์แวร์ที่ฝังอยู่ก่อนใช้งาน"
+    ],
+    "costPerformance": [
+      "เลือกรัน Macie เฉพาะโฟลเดอร์/Bucket ที่ต้องสงสัย ไม่ควรแสกน Big Data ทั้งหมด"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "Security Hub & Detective",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Security+Hub",
+    "imageCaption": "Central security findings and investigation.",
+    "purpose": [
+      "ศูนย์รวมรายงานความปลอดภัยและเครื่องมือสืบสวน",
+      "ต้องเข้าใจ Security Hub: Central security findings (หน้าปัดรวมการแจ้งเตือนจาก GuardDuty, Macie, Inspector เอาไว้ในที่เดียว)",
+      "ต้องเข้าใจ Detective: Investigate security findings (เครื่องมือวิเคราะห์และสืบสวนหาต้นตอของการแฮก)"
+    ],
+    "useCases": [
+      "Security Dashboard: โชว์เปอร์เซ็นต์คะแนนความปลอดภัยของบริษัทว่าผ่านเกณฑ์ไหม (CIS Foundations)",
+      "Incident Response: ใช้ Detective สร้างแผนภูมิกราฟว่า Hacker เข้ามาจากไหนและทำอะไรไปบ้าง"
+    ],
+    "pros": [
+      "Security Hub ช่วยให้ไม่ต้องเปิดหลายหน้าจอเมื่อมีระบบความปลอดภัยเยอะขึ้น",
+      "ทำงานข้ามหลาย Accounts ในองค์กรได้ (Organizations)"
+    ],
+    "cons": [
+      "ค่าบริการผูกพันตามจำนวนรายงาน (Findings) ที่เข้ามาจากเซอร์วิสต่างๆ"
+    ],
+    "compare": [
+      "Security Hub vs GuardDuty: GuardDuty ตรวจจับภัยและออกรายงาน, Security Hub เป็นแค่ที่รวมรายงานจาก GuardDuty และอื่นๆ อีกที"
+    ],
+    "costPerformance": [
+      "ใช้งาน Security Hub ให้สอดคล้องกับ AWS Organizations เพื่อดูภาพรวมทั้งบริษัทจากบัญชีเดียว"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "Compliance (Audit Manager & Artifact)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Compliance+Tools",
+    "imageCaption": "Compliance reports and audit evidence.",
+    "purpose": [
+      "เครื่องมือด้านการตรวจสอบและมาตรฐานรับรอง",
+      "ต้องเข้าใจ Audit Manager: Audit evidence (ช่วยประเมินความเสี่ยงและดึงหลักฐานเพื่อรับรองกฎหมาย)",
+      "ต้องเข้าใจ Artifact: Compliance reports (โหลดเอกสาร ISO, SOC, PCI DSS ที่ AWS ผ่านการรับรอง)"
+    ],
+    "useCases": [
+      "Compliance Proof: บริษัทต้องส่งใบ Certificate สิทธิบัตรความปลอดภัยให้แบงค์ชาติ ก็ไปโหลดจาก AWS Artifact",
+      "Audit Prep: ให้ Audit Manager รวบรวมหลักฐานระบบทั้งหมดจัดเป็นไฟล์ Zip ทรงสวยงามก่อนถึงฤดูตรวจสอบประจำปี"
+    ],
+    "pros": [
+      "AWS Artifact เปิดให้ดาวน์โหลดรายงานมาตรฐานระดับโลกได้ฟรีเพื่อยืนยันว่า Cloud ปลอดภัย"
+    ],
+    "cons": [
+      "ไม่ใช่บริการด้าน Technical เชิงลึก เป็นบริการเรื่องเอกสารและกฎหมาย"
+    ],
+    "compare": [
+      "Artifact vs Audit Manager: Artifact โหลดรายงานการรับรองของฝั่ง AWS เอง, Audit Manager ตรวจสอบหลักฐานการปฏิบัติตามของบริษัทลูกค้าบน AWS"
+    ],
+    "costPerformance": [
+      "ทั้งสองบริการช่วยลดเวลาจ้างผู้เชี่ยวชาญ (Consultant) ด้านกฎหมายลงได้มหาศาล"
+    ]
+  },
+  {
+    "category": "Security",
+    "serviceName": "AWS RAM & Cognito",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=RAM+and+Cognito",
+    "imageCaption": "Resource sharing and application authentication.",
+    "purpose": [
+      "บริการแชร์ทรัพยากรและล็อกอินสำหรับผู้ใช้",
+      "ต้องเข้าใจ RAM (Resource Access Manager): Share AWS resources across accounts (แชร์ Subnet หรือ Transit Gateway ให้บัญชีอื่นใช้ร่วมกัน)",
+      "ต้องเข้าใจ Cognito: App user sign-up/sign-in (ระบบสมัครสมาชิก/ล็อกอินสำหรับลูกค้าเว็บ/มือถือ)"
+    ],
+    "useCases": [
+      "Network Sharing: บริษัทมี VPC เดียวแต่แชร์ Subnet ไปให้แผนกอื่น (ที่มี Account แยก) รัน EC2 ตัวเองผ่าน AWS RAM",
+      "Customer Login: ใช้ Cognito ผูกกับการเข้าสู่ระบบด้วย Apple/Google ID (Social login)"
+    ],
+    "pros": [
+      "RAM ทำให้ไม่ต้องสร้างของซ้ำซ้อน ช่วยประหยัดเงินและดูแลง่าย",
+      "Cognito ปลอดภัย สเกลผู้ใช้งานระดับหลายล้านคนได้"
+    ],
+    "cons": [
+      "Cognito ค่อนข้างปรับแต่งหน้าตา Flow ได้จำกัด"
+    ],
+    "compare": [
+      "RAM vs VPC Peering: Peering เชื่อมเครือข่ายเข้าหากัน, RAM แชร์โครงสร้างให้เอาเครื่องมาวางวงเดียวกันเลย"
+    ],
+    "costPerformance": [
+      "Cognito ฟรี 50,000 ผู้ใช้งานต่อเดือน (MAUs)"
+    ]
+  },
+  {
+    "category": "Networking",
+    "serviceName": "AWS ACM & Network Firewall",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=ACM+and+Network+Firewall",
+    "imageCaption": "TLS certificates and managed network firewalls.",
+    "purpose": [
+      "บริการใบรับรองความปลอดภัยและไฟร์วอลล์วงเน็ต",
+      "ต้องเข้าใจ ACM (AWS Certificate Manager): TLS certificate (สร้างและต่ออายุ SSL อัตโนมัติให้เว็บ)",
+      "ต้องเข้าใจ Network Firewall: Managed network firewall (ไฟร์วอลล์แกนกลางตรวจสอบทราฟฟิกด้วยเงื่อนไขซับซ้อน)",
+      "ต้องเข้าใจ Firewall Manager: Central firewall policy (บังคับกฎไฟร์วอลล์ข้ามหลายบัญชี)"
+    ],
+    "useCases": [
+      "HTTPS Web: ใช้ ACM สร้างใบรับรอง SSL ฟรี แล้วผูกเข้ากับ ALB และ CloudFront เพื่อให้เว็บขึ้นลูกกุญแจเขียว",
+      "Corporate Firewall: กรอง Traffic การเชื่อมต่อแบบ IPS/IDS ให้ผ่านก่อนเข้า VPC"
+    ],
+    "pros": [
+      "ACM ฟรีไม่มีค่าใช้จ่าย หากนำใบรับรองไปต่อกับบริการของ AWS",
+      "Network Firewall จัดการ IPS ป้องกันภัยเชิงลึกได้ดีกว่าแค่ Security Group"
+    ],
+    "cons": [
+      "ACM โหลดใบ Private Key กลับมาใช้งานบนเซิร์ฟเวอร์แบบแมนนวลไม่ได้ ต้องผ่าน Load balancer เท่านั้น",
+      "Network Firewall คิดค่าบริการแพงตามข้อมูลที่วิ่งผ่าน"
+    ],
+    "compare": [
+      "Network Firewall vs WAF: WAF คอยดูเว็บ HTTP (Layer 7), Network Firewall คอยกรองเครือข่ายทั้งหมดระดับองค์กร (Layer 3-7)"
+    ],
+    "costPerformance": [
+      "ใช้ ACM สร้าง Public Certificates เพื่อประหยัดค่าซื้อ SSL รายปี"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "CloudWatch & CloudTrail",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=CloudWatch+and+CloudTrail",
+    "imageCaption": "Monitoring resources and auditing API calls.",
+    "purpose": [
+      "เครื่องมือมอนิเตอร์และตรวจสอบประวัติ",
+      "ต้องเข้าใจ CloudWatch: Metrics (กราฟ CPU/RAM), Logs (รวมศูนย์บันทึกแอป), Alarms (แจ้งเตือน/สั่งทำงาน)",
+      "ต้องเข้าใจ CloudTrail: Audit AWS API calls (ใครเรียก API แก้ไขอะไรตอนไหน)"
+    ],
+    "useCases": [
+      "Auto Scaling Trigger: ตั้ง CloudWatch Alarms ถ้า CPU > 80% ให้ขยายเครื่อง",
+      "Security Audit: ใช้ CloudTrail ดูว่าใครเผลอลบฐานข้อมูล (Who did what, when, and where)"
+    ],
+    "pros": [
+      "CloudTrail เปิดไว้แล้วอัตโนมัติฟรี 90 วันย้อนหลัง",
+      "CloudWatch Alarms ช่วยซ่อมตัวเองได้ (Auto recovery EC2)"
+    ],
+    "cons": [
+      "ค่าส่ง Logs เข้า CloudWatch ปริมาณมหาศาลอาจทำให้ค่าใช้จ่ายบานปลาย"
+    ],
+    "compare": [
+      "CloudWatch vs CloudTrail: CloudWatch โฟกัส Performance/Logs ของแอปเรา, CloudTrail โฟกัส API Action (ใครกดปุ่มลบ)"
+    ],
+    "costPerformance": [
+      "ตั้งค่า Log Retention ใน CloudWatch ให้ลบทิ้งบ้าง ไม่ควรเก็บแบบ Never expire ไว้"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Config & CloudFormation",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Config+and+CloudFormation",
+    "imageCaption": "Resource compliance history and Infrastructure as Code.",
+    "purpose": [
+      "บริการสร้างโครงสร้างอัตโนมัติและเก็บประวัติการตั้งค่า",
+      "ต้องเข้าใจ CloudFormation: Infrastructure as code (เขียนสคริปต์สั่งสร้างระบบ)",
+      "ต้องเข้าใจ Config: Resource compliance/history (ตรวจสอบประวัติว่าการตั้งค่ามีการเปลี่ยนแปลงอย่างไร และถูกกฎองค์กรไหม)"
+    ],
+    "useCases": [
+      "Automated Deploy: เขียน CloudFormation JSON/YAML ครั้งเดียวแล้วเสกออกมาเป็นระบบ Staging/Production เหมือนเป๊ะ",
+      "Compliance Check: ใช้ Config ตรวจสอบว่ามีใครแอบเปิด Port 22 ต่อโลกอินเทอร์เน็ตหรือไม่ ถ้ามีให้ส่งไลน์เตือน"
+    ],
+    "pros": [
+      "ทำงานอัตโนมัติ ลดความผิดพลาดจากคน (Human error)",
+      "สามารถลบทุกอย่างทิ้งได้อย่างหมดจดโดยการลบแค่ Stack เดียว"
+    ],
+    "cons": [
+      "ต้องเขียนโค้ดค่อนข้างยาวกว่าเครื่องมือภายนอกอย่าง Terraform",
+      "Config คิดเงินต่อครั้งที่มีการประเมินหรือเก็บประวัติ (Configuration item)"
+    ],
+    "compare": [
+      "CloudFormation vs Elastic Beanstalk: CFN สั่งสร้างโครงสร้างทุกอย่าง (IaaS), Beanstalk เอาไว้โฮสต์เว็บแอป (PaaS)"
+    ],
+    "costPerformance": [
+      "ใช้ Drift Detection ของ CloudFormation ช่วยเช็กว่ามีใครแอบไปปรับจูนแบบแมนนวลนอกโค้ดหรือไม่"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "AWS Systems Manager (SSM)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Systems+Manager",
+    "imageCaption": "Patch management, session access, and parameter store.",
+    "purpose": [
+      "ศูนย์รวมเครื่องมือควบคุมฝูงเครื่องเซิร์ฟเวอร์",
+      "ต้องเข้าใจ: Patch manager (อัปเดตระบบปฏิบัติการอัตโนมัติ), Session manager (ล็อกอินเข้าเครื่องโดยไม่ใช้ SSH Key), Parameter store (เก็บบทความ/ตัวแปรคอนฟิกแบบฟรี)"
+    ],
+    "useCases": [
+      "Remote Access: ไม่ต้องต่อ VPN ไม่ต้องเปิดพอร์ต 22 (SSH) ก็ใช้ Session Manager คุมเครื่องได้",
+      "Fleet Management: สั่งอัปเดตแพตช์รายเดือน (Patch Tuesday) ให้กับเครื่อง Windows/Linux พร้อมกัน 1,000 เครื่อง"
+    ],
+    "pros": [
+      "ปลอดภัยสูงมาก เพราะผู้ดูแลไม่ต้องครอบครอง SSH Keys อีกต่อไป",
+      "Parameter store ส่วนใหญ่ใช้งานได้ฟรี"
+    ],
+    "cons": [
+      "ต้องลง SSM Agent และตั้ง IAM Role ให้กับเครื่อง EC2 ทุกตัวล่วงหน้า"
+    ],
+    "compare": [
+      "Parameter Store vs Secrets Manager: Parameter Store ฟรีแต่ไม่มีหมุนรหัสผ่าน, Secrets Manager หมุนพาสอัตโนมัติแต่เสียเงิน"
+    ],
+    "costPerformance": [
+      "ใช้งาน Parameter Store แทน Secrets Manager ถ้าระบบไม่ได้บังคับให้เปลี่ยนพาสเวิร์ดอัตโนมัติ"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Organizations & Control Tower",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Organizations+and+Control+Tower",
+    "imageCaption": "Multi-account governance and landing zone setup.",
+    "purpose": [
+      "การบริหารจัดการหลายบัญชี (Multi-account) สำหรับระดับองค์กร",
+      "ต้องเข้าใจ Organizations: Multi-account management (ผูกบิลค่าใช้จ่ายรวมกัน, สร้าง SCP บล็อกสิทธิ์ข้ามบัญชี)",
+      "ต้องเข้าใจ Control Tower: Landing zone governance (ระบบเซ็ตอัป Organizations ให้แบบคลิกเดียวพร้อมเปิด Guardrails รักษาความปลอดภัย)"
+    ],
+    "useCases": [
+      "Centralized Billing: เอาบัญชี Dev, Test, Prod มารวมจ่ายบิลก้อนเดียวกัน (Consolidated Billing)",
+      "Global Security: สร้าง SCP (Service Control Policies) เพื่อสั่งล็อกไม่ให้บริษัทลูกไปลบ CloudTrail เด็ดขาด"
+    ],
+    "pros": [
+      "ได้ Volume Discount ส่วนลดเพิ่มเมื่อบิลมารวมกัน",
+      "บริหารจัดการนโยบายได้จากที่เดียว (Root account)"
+    ],
+    "cons": [
+      "การตั้งค่าเบื้องต้นแบบเจาะลึกมีความซับซ้อน ถ้าย้ายบัญชีหลักจะวุ่นวาย"
+    ],
+    "compare": [
+      "SCP vs IAM Policy: IAM Policy ใช้บอกว่าคนนี้ทำอะไรได้ (สิทธิ์ส่วนบุคคล), SCP เป็นเพดานกั้นว่าห้ามทำอะไร (บังคับใช้ทั้งองค์กร คนที่มีสิทธิ์แอดมินก็ทำไม่ได้ถ้า SCP ห้ามไว้)"
+    ],
+    "costPerformance": [
+      "ประหยัดเวลาเซ็ตอัประบบความปลอดภัยใหม่โดยการคลิกใช้ Control Tower แทนการสร้างเอง"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Trusted Advisor & Tools",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Advisory+Tools",
+    "imageCaption": "Recommendations for cost, performance, and architecture.",
+    "purpose": [
+      "ผู้ช่วยคอยตรวจสอบและแนะนำระบบของคุณ",
+      "ต้องเข้าใจ Trusted Advisor: Recommendations (เช็กด้านเงิน, ประสิทธิภาพ, ความปลอดภัย, ทนทาน, โควตา)",
+      "ต้องเข้าใจ Well-Architected Tool: Review architecture (แบบสอบถามประเมินระบบตนเองตามหลัก 6 เสาหลัก)",
+      "ต้องเข้าใจ Compute Optimizer: Right-sizing recommendations (แนะนำสเปก CPU ให้เล็กหรือใหญ่ขึ้นโดยใช้ Machine Learning)"
+    ],
+    "useCases": [
+      "Cost Reduction: ดู Trusted Advisor แล้วพบว่ามี EC2 ไม่ใช้งานเยอะเลย ให้ไปปิดทิ้งซะ",
+      "Performance Tune: Compute Optimizer บอกว่าแอปเราใช้ Memory เกิน 90% ตลอดเวลา ควรขยายสเปก"
+    ],
+    "pros": [
+      "ให้คำแนะนำแบบเจาะจง Resource ID เลย ใช้งานง่ายทำตามได้ทันที",
+      "Compute Optimizer เปิดใช้งานฟรีและใช้ ML วิเคราะห์พฤติกรรม"
+    ],
+    "cons": [
+      "คำแนะนำชั้นเลิศ (Full Checks) ของ Trusted Advisor สงวนสิทธิ์สำหรับลูกค้าแพ็กเกจ Business/Enterprise Support เท่านั้น"
+    ],
+    "compare": [
+      "Trusted Advisor vs Inspector: Trusted Advisor เช็กสภาพรวมๆ ด้าน Cost/Security, Inspector เจาะลึกแสกนหาไวรัสและช่องโหว่ในซอร์สโค้ด/OS"
+    ],
+    "costPerformance": [
+      "ทำตามคำแนะนำจาก Compute Optimizer (Right-sizing) จะช่วยประหยัดเงินได้สูงสุด 25% โดยไม่กระทบ Performance"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Health Dashboard & Others",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Health+Dashboard+and+Tools",
+    "imageCaption": "Service health, Service Catalog, and License Manager.",
+    "purpose": [
+      "เครื่องมือแจ้งสถานะและบริหารไลเซนส์",
+      "ต้องเข้าใจ Health Dashboard: AWS service health (แจ้งเตือนเวลาบริการ AWS ล่มหรือมีการปิดซ่อมเครื่องเรา)",
+      "ต้องเข้าใจ Service Catalog: Approved products/templates (ทำแคตตาล็อกให้พนักงานกดปุ่มขอเซิร์ฟเวอร์เฉพาะแบบที่บริษัทรองรับ)",
+      "ต้องเข้าใจ License Manager: License tracking (กันไม่ให้เปิดเครื่องจน License ของ Microsoft/Oracle เกินจำนวนที่ซื้อไว้)"
+    ],
+    "useCases": [
+      "System Outage: เข้าเช็ก Health Dashboard เวลาที่ระบบล่ม เพื่อดูว่าเป็นความผิดแอปเราหรือ AWS Region ล่ม",
+      "Self-service IT: ทีมพัฒนาต้องการตั้ง Server ขึ้นมาเทส ก็เข้า Service Catalog กดคลิกเดียวได้เครื่องที่ติดตั้ง Firewall ไว้เรียบร้อย (ถูกใจฝั่ง Security)"
+    ],
+    "pros": [
+      "Service Catalog ทำงานอยู่เบื้องหลังร่วมกับ CloudFormation เพื่อคุมสแตนดาร์ดบริษัท",
+      "License Manager ช่วยไม่ให้บริษัทโดนฟ้องหรือเสียค่าปรับมหาศาลจากการละเมิดลิขสิทธิ์ซอฟต์แวร์"
+    ],
+    "cons": [
+      "อาจต้องใช้เวลานานในการเขียน Template เพื่อนำมาทำ Service Catalog ครั้งแรก"
+    ],
+    "compare": [
+      "Health Dashboard vs CloudWatch: CloudWatch มอนิเตอร์แอปเราล่ม, Health Dashboard มอนิเตอร์ฝั่งศูนย์ข้อมูล AWS ว่าเครื่องเขาล่มไหม"
+    ],
+    "costPerformance": [
+      "ใช้ License Manager เชื่อมโยงบัญชีหลายบัญชีใน Organizations จะช่วยป้องกันการเช่า License ซ้ำซ้อนเกินความจำเป็น"
+    ]
+  },
+  {
+    "category": "Integration",
+    "serviceName": "Migration (DMS, DataSync, Snow)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Migration+Tools",
+    "imageCaption": "Database, server, and large-scale data migration.",
+    "purpose": [
+      "เครื่องมือสำหรับการโยกย้ายระบบ",
+      "ต้องเข้าใจ DMS: Database migration (ย้ายฐานข้อมูล โดยแอปไม่หยุดทำงาน)",
+      "ต้องเข้าใจ Application Migration Service (MGN): Lift-and-shift server migration (ก๊อปปี้เครื่องเซิร์ฟเวอร์เดิมขึ้น AWS แบบดื้อๆ)",
+      "ต้องเข้าใจ DataSync: Move files between on-prem/AWS (ย้ายไฟล์ข้าม NFS ไปหา S3)",
+      "ต้องเข้าใจ Snow Family: Offline large data transfer (กระเป๋าเซิร์ฟเวอร์ส่ง ปณ. ย้ายข้อมูลระดับ Petabytes ออฟไลน์)",
+      "ต้องเข้าใจ Transfer Family: SFTP/FTPS/FTP managed service (ให้บริการ FTP Server แก่ลูกค้าภายนอกส่งไฟล์ลง S3)"
+    ],
+    "useCases": [
+      "No-Downtime DB Migration: DMS ช่วยเชื่อมฐานข้อมูล On-prem เดิม ดึงข้อมูลเข้า RDS ขณะที่ระบบเก่ายังทำงานปกติ และซิงก์อัปเดต (CDC)",
+      "Exabyte Transfer: ย้ายข้อมูลจากเหมืองแร่อินเทอร์เน็ตเข้าไม่ถึงโดยใช้ Snowball Edge รถบรรทุกขนข้อมูล (Snowmobile)"
+    ],
+    "pros": [
+      "DMS รองรับการแปลงชนิดฐานข้อมูล (Heterogeneous) เช่น ย้ายจาก Oracle ตัวแพงมาเป็น Aurora MySQL ตัวถูก โดยใช้ Schema Conversion Tool (SCT)",
+      "Snowball ปลอดภัยด้วยการเข้ารหัส 256-bit ป้องกันการถูกขโมยกระเป๋าระหว่างขนส่ง"
+    ],
+    "cons": [
+      "การย้าย Database ข้ามประเภทบางครั้งต้องมาแก้ Stored Procedures ด้วยคนอยู่ดี",
+      "Snow Family มีค่าใช้จ่ายเรื่องระยะเวลาเช่าฮาร์ดแวร์"
+    ],
+    "compare": [
+      "DataSync vs Transfer Family: DataSync ซิงก์ไฟล์รัวๆ จากระบบภายใน, Transfer Family ตั้งเซิร์ฟเวอร์ FTP ให้ลูกค้าอัปไฟล์เข้ามาจากระบบภายนอก"
+    ],
+    "costPerformance": [
+      "DMS ให้บริการย้ายฐานข้อมูลขึ้นสู่ AWS ฟรีนานถึง 6 เดือนแรก (เฉพาะบาง Engine)"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Analytics (Athena, Glue, Kinesis)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=AWS+Analytics",
+    "imageCaption": "Real-time streaming, ETL, and Serverless querying.",
+    "purpose": [
+      "บริการวิเคราะห์ข้อมูลและ Streaming",
+      "ต้องเข้าใจ Athena: Query S3 with SQL (วิเคราะห์ไฟล์ดิบบน S3 ด้วยภาษา SQL เลยโดยไม่ต้องเปิดเซิร์ฟเวอร์)",
+      "ต้องเข้าใจ Glue: ETL + Data Catalog (บริการดูดข้อมูล แปลงไฟล์ และโหลดข้อมูลเข้า Warehouse แบบ Serverless)",
+      "ต้องเข้าใจ Kinesis: Real-time streaming (ท่อรับข้อมูลทะลักหลักล้านต่อวินาทีแบบ Real-time)"
+    ],
+    "useCases": [
+      "Log Querying: โยนไฟล์ ALB Access Logs เข้า S3 แล้วใช้ Athena คิวรี่หา IP แฮกเกอร์",
+      "Live Dashboards: นำข้อมูล Clickstream ผู้ใช้จากมือถือมาโยนเข้า Kinesis Data Streams เพื่อป้อนเข้า AI ทำนายพฤติกรรมทันที"
+    ],
+    "pros": [
+      "Athena ใช้งานแบบ Serverless จ่ายเงินตามจำนวนข้อมูล (TB) ที่สแกนเจอ",
+      "Kinesis ทนทานสูง ข้อมูลไม่หาย (เก็บไว้ได้นานสุด 365 วัน)"
+    ],
+    "cons": [
+      "Athena อาจคิดเงินแพงมากๆ หากไม่ได้บีบอัดไฟล์และแยกไฟล์เป็นโฟลเดอร์ (Partitioning)",
+      "Kinesis Data Streams ต้องคำนวณและซื้อจำนวน Shard ที่จะเปิดรับข้อมูลเอาไว้ล่วงหน้า"
+    ],
+    "compare": [
+      "Kinesis Data Streams vs SQS: Kinesis ท่อสตรีมที่มีหลายคนไปรุมดูย้อนหลังได้พร้อมกัน, SQS คิวงานที่เวลาคนมาหยิบข้อมูลไปแล้วจะลบทิ้งทันที",
+      "Athena vs Redshift: Athena ไวแบบแวะมาคิวรี่ครั้งคราว, Redshift ไวแสงสำหรับการทำ Report ระดับองค์กรทุกๆ วันแบบต่อเนื่อง"
+    ],
+    "costPerformance": [
+      "ใช้ Glue แปลงไฟล์ JSON ใน S3 ให้กลายเป็น Parquet (Columnar) ช่วยให้ Athena สแกนเร็วขึ้น 10 เท่า และจ่ายเงินถูกลง"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Analytics (Firehose, MSK, EMR, OpenSearch)",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Big+Data+and+Search",
+    "imageCaption": "Managed Kafka, Big Data clusters, and Search indexing.",
+    "purpose": [
+      "บริการจัดการ Data Pipeline ระดับ Big Data",
+      "ต้องเข้าใจ Data Firehose: Deliver streaming data (ท่อลำเลียงข้อมูลไปทิ้งลง S3/Redshift/OpenSearch แบบอัตโนมัติ)",
+      "ต้องเข้าใจ MSK: Managed Kafka (บริการ Apache Kafka แบบจัดการให้สำหรับสาย Open-source)",
+      "ต้องเข้าใจ EMR: Big data Hadoop/Spark (เปิดคลัสเตอร์ประมวลผล Big Data ขนาดยักษ์)",
+      "ต้องเข้าใจ OpenSearch: Search/log analytics (ระบบทำดัชนีการค้นหาข้อความ และวิเคราะห์ล็อกแบบเจาะลึก อดีตคือ ElasticSearch)"
+    ],
+    "useCases": [
+      "Zero-code Ingestion: รับล็อกมหาศาล ยัดเข้า Data Firehose แล้วสั่งให้เซฟลง S3 โดยอัตโนมัติ ไม่ต้องเขียนโค้ด",
+      "Hadoop Clusters: เช่า EMR คลัสเตอร์มาวิเคราะห์ DNA หรือทำ Machine learning ขนาดใหญ่ 2 ชั่วโมงแล้วลบทิ้ง",
+      "Log Analytics: โยน Logs ทั้งหมดลง OpenSearch เพื่อเสิร์ชหาข้อความ Error (Kibana Dashboards)"
+    ],
+    "pros": [
+      "Firehose ขยายท่ออัตโนมัติ 100% ไม่ต้องคำนวณเหมือน Kinesis Data Streams",
+      "EMR นำเอา Spot Instances มาผสมเพื่อเปิด Cluster ยักษ์ได้ถูกมากๆ"
+    ],
+    "cons": [
+      "MSK มี Learning curve การดูแลระดับสูงสำหรับคนไม่เคยใช้ Kafka",
+      "OpenSearch มีค่าเช่าเครื่องคลัสเตอร์ตลอดเวลา แม้จะไม่ได้เสิร์ชอะไรเลย"
+    ],
+    "compare": [
+      "Kinesis Firehose vs Data Streams: Firehose ใช้โยนทิ้งลงถังปลายทางเฉยๆ (Near Real-time 60 วิ), Data Streams ใช้ให้ AI นำไปอ่านเดี๋ยวนั้นทันที (Sub-second)",
+      "MSK vs Kinesis: MSK สำหรับคนที่รักและใช้ Apache Kafka อยู่แล้ว, Kinesis ระบบแบบฉบับเฉพาะของ AWS"
+    ],
+    "costPerformance": [
+      "ตั้งค่าให้ Firehose ทำการแปลงไฟล์และบีบอัดไฟล์ (Compression) ข้อมูลก่อนทิ้งลง S3 จะช่วยลดต้นทุนพื้นที่ลงมหาศาล"
+    ]
+  },
+  {
+    "category": "Management",
+    "serviceName": "Lake Formation, QuickSight & Data Exchange",
+    "imageUrl": "https://placehold.co/800x400/1e293b/ffffff?text=Data+Governance+and+BI",
+    "imageCaption": "Data lake governance, BI dashboards, and Data Subscriptions.",
+    "purpose": [
+      "ระบบควบคุม Data Lake และ Business Intelligence",
+      "ต้องเข้าใจ Lake Formation: Data lake governance (ตัวจัดการความปลอดภัย กำหนดสิทธิ์การเข้าถึงข้อมูล S3 แบบคอลัมน์และตาราง)",
+      "ต้องเข้าใจ QuickSight: BI dashboard (หน้าปัดกราฟ รายงานสรุปผลเหมือน PowerBI / Tableau)",
+      "ต้องเข้าใจ Data Exchange: Third-party data subscription (ตลาดซื้อขายข้อมูลสำเร็จรูปของคนอื่นมาใช้)"
+    ],
+    "useCases": [
+      "Secure Data Lake: ใช้ Lake Formation สั่งบล็อกคอลัมน์ 'เลขบัตรเครดิต' ไม่ให้แผนกการตลาดเห็น (แต่แผนกการเงินเห็นได้)",
+      "Serverless BI: ต่อ QuickSight เข้ากับ Athena สร้างแดชบอร์ดให้ผู้บริหารเปิดดูยอดขายผ่านมือถือ"
+    ],
+    "pros": [
+      "QuickSight คิดเงินตามชั่วโมงที่ใช้งานจริง (Pay-per-session) เหมาะกับบริษัทที่คนเข้ามาดู Dashboard แค่แปปเดียว",
+      "Lake Formation ช่วยย่นระยะเวลาการตั้งค่า Data Lake จากหลักเดือนเหลือหลักสัปดาห์"
+    ],
+    "cons": [
+      "QuickSight ฟีเจอร์ขั้นสูงอย่าง ML Insights ต้องซื้อในแพลนราคาที่สูงขึ้นแบบ Enterprise"
+    ],
+    "compare": [
+      "QuickSight vs Athena: Athena คือตัวยิงสคริปต์หาข้อมูล, QuickSight คือหน้ากากกราฟิกสวยๆ เอาไว้โชว์ข้อมูล",
+      "Data Exchange vs AWS Marketplace: Marketplace ขายซอฟต์แวร์(EC2/SaaS), Data Exchange ขายแค่ก้อน Data ถังใหญ่ๆ (เช่นสถิติอากาศโลก)"
+    ],
+    "costPerformance": [
+      "QuickSight ใช้เอนจิ้นแคชข้อมูลในตัวที่เรียกว่า SPICE ทำให้ไม่ต้องไปโหลดซ้ำๆ จาก Database หลัก ลดต้นทุนคิวรี่"
+    ]
+  }
+]
